@@ -14,7 +14,9 @@ from dash.dependencies import Input, Output, State
 app = dash.Dash(__name__)
 server = app.server
 
-df = pd.read_excel(os.path.join(BASE_DIR, "ACTIONLOGEMENTSUIVIV1.xlsx"), engine="openpyxl")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+excel_path = os.path.join(BASE_DIR, "ACTIONLOGEMENTSUIVIV1.xlsx")
+df = pd.read_excel(excel_path, engine="openpyxl")
 
 
 ###########################################Préparation des données############################################################### 
