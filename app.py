@@ -14,7 +14,7 @@ from dash.dependencies import Input, Output, State
 app = dash.Dash(__name__)
 server = app.server
 
-df = pd.read_excel ("ACTIONLOGEMENTSUIVIV1.xlsx")
+df = pd.read_excel(os.path.join(BASE_DIR, "ACTIONLOGEMENTSUIVIV1.xlsx"), engine="openpyxl")
 
 
 ###########################################Préparation des données############################################################### 
@@ -49,8 +49,15 @@ list_mois = ['Janvier','Février', 'Mars', 'Avril','Mai','Juin', 'Juillet', 'Ao�
 
 
 
-image_filename = 'image.png'
-encoded_image = base64.b64encode(open(image_filename, 'rb').read())
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+image_filename = os.path.join(BASE_DIR, "image.png")
+if os.path.exists(image_filename):
+    with open(image_filename, "rb") as f:
+        encoded_image = base64.b64encode(f.read()).decode()
+    img_src = f"data:image/png;base64,{encoded_image}"
+else:
+    img_src = ""
 
 #image_filename = 'logo.png' 
 #encoded_image = base64.b64encode(open(image_filename, 'rb').read())
