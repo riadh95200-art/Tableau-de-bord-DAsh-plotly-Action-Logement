@@ -1,18 +1,15 @@
-import dash
-import dash_core_components as dcc 
-import dash_html_components as html 
-import plotly
-import plotly.graph_objs as go 
-from dash.dependencies import Input, Output, State
-import dash_table
-import pandas as pd
-import numpy as np
-import xlrd
-import time
+import os
 import base64
 from collections import Counter
 from itertools import accumulate
-import locale
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objs as go
+
+import dash
+from dash import dcc, html, dash_table
+from dash.dependencies import Input, Output, State
 
 app = dash.Dash(__name__)
 server = app.server
